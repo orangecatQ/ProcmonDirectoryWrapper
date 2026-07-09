@@ -62,12 +62,16 @@ ProcmonDirectoryWrapper/
         └── AssemblyInfo.cs
 ```
 
-## 构建
+## 构建与发布
 
+**本地构建**:
 ```bash
 # 使用 .NET Framework MSBuild
 C:\Windows\Microsoft.NET\Framework64\v4.0.30319\MSBuild.exe ProcmonDirectoryWrapper.sln /p:Configuration=Release
 ```
+
+**自动发布 (CI/CD)**:
+本项目已配置 GitHub Actions 工作流。当推送以 `v` 开头的标签（例如 `v1.0.0`）时，GitHub Actions 会自动编译项目，并将生成的单文件 `ProcmonDirectoryWrapper.exe` 附加到 GitHub Releases 页面，供直接下载。
 
 ## License
 
