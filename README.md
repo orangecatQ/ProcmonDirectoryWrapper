@@ -17,13 +17,12 @@
 
 ## 使用方法
 
-1. 从 [Sysinternals](https://learn.microsoft.com/en-us/sysinternals/downloads/procmon) 下载 `Procmon.exe`
-2. 将 `Procmon.exe` 放到与 `ProcmonDirectoryWrapper.exe` **同一目录**
-3. 运行 `ProcmonDirectoryWrapper.exe`（会自动请求管理员权限）
-4. 输入或浏览选择**目标监控目录**
-5. 点击 **【开始监控】** → 在目标目录执行要监控的文件操作 → 点击 **【停止监控】**
-6. 程序自动转换 PML → CSV → 过滤 → DataGrid 展示结果
-7. 可选：点击 **【导出当前结果为 CSV】** 保存过滤数据
+1. 从 [Releases](https://github.com/orangecatQ/ProcmonDirectoryWrapper/releases) 页面下载最新版的单文件可执行程序 `ProcmonDirectoryWrapper.exe`。
+2. 双击运行 `ProcmonDirectoryWrapper.exe`（程序会自动请求管理员权限，并在后台自动释放内置的 Procmon）。
+3. 输入或浏览选择**目标监控目录**。
+4. 点击 **【开始监控】** → 在目标目录执行您要监控的文件操作 → 点击 **【停止监控】**。
+5. 程序会自动在内存中转换数据、过滤，并在界面表格中展示结果。
+6. 可选：点击 **【导出当前结果为 CSV】** 将过滤后的数据保存到本地。
 
 ## 过滤规则
 
