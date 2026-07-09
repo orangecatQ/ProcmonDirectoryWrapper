@@ -39,19 +39,37 @@ namespace ProcmonDirectoryWrapper
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            // Determine Procmon.exe path (same directory as this executable)
-            string exeDir = AppDomain.CurrentDomain.BaseDirectory;
-            string procmonPath = Path.Combine(exeDir, "Procmon.exe");
+            string tempDir = Path.GetTempPath();
+            string procmonPath = Path.Combine(tempDir, "ProcmonDirectoryWrapper_Procmon.exe");
+
+            try
+            {
+                using (var stream = System.Reflection.Assembly.GetExecutingAssembly().GetManifestResourceStream("ProcmonDirectoryWrapper.Resources.Procmon.exe"))
+                {
+                    if (stream != null)
+                    {
+                        using (var fileStream = new FileStream(procmonPath, FileMode.Create, FileAccess.Write))
+                        {
+                            stream.CopyTo(fileStream);
+                        }
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                // Silently ignore extraction errors, might be in use
+            }
+
             _procmonService = new ProcmonService(procmonPath);
 
             // Environment check
             if (_procmonService.Exists)
             {
-                SetEnvBanner(true, string.Format("✔ 已检测到 Procmon.exe（{0}）", procmonPath));
+                SetEnvBanner(true, "✔ 已加载内置 Procmon.exe (静默虚拟桌面模式)");
             }
             else
             {
-                SetEnvBanner(false, string.Format("✖ 未找到 Procmon.exe，请将其放入程序目录：{0}", exeDir));
+                SetEnvBanner(false, "✖ 未能释放或找到内置的 Procmon.exe");
                 BtnStart.IsEnabled = false;
             }
         }
