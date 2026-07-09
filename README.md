@@ -17,8 +17,8 @@
 
 ## 使用方法
 
-1. 从 [Releases](https://github.com/orangecatQ/ProcmonDirectoryWrapper/releases) 页面下载最新版的单文件可执行程序 `ProcmonDirectoryWrapper.exe`。
-2. 双击运行 `ProcmonDirectoryWrapper.exe`（程序会自动请求管理员权限，并在后台自动释放内置的 Procmon）。
+1. 从 [Releases](https://github.com/orangecatQ/ProcmonDirectoryWrapper/releases) 页面下载最新版的 `ProcmonDirectoryWrapper.exe`。
+2. 双击运行 `ProcmonDirectoryWrapper.exe`。程序**首次运行时会自动从微软官方安全下载 `Procmon.exe`** 到同级目录，以确保符合 Sysinternals 开源许可协议。
 3. 输入或浏览选择**目标监控目录**。
 4. 点击 **【开始监控】** → 在目标目录执行您要监控的文件操作 → 点击 **【停止监控】**。
 5. 程序会自动在内存中转换数据、过滤，并在界面表格中展示结果。

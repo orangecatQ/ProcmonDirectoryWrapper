@@ -22,9 +22,6 @@ x86/
 *.pdb
 *.cache
 
-# Allow embedded resources
-!ProcmonDirectoryWrapper/Resources/Procmon.exe
-
 # NuGet
 **/[Pp]ackages/*
 *.nupkg

@@ -1,4 +1,5 @@
 using System;
+using System.Net;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -37,39 +38,44 @@ namespace ProcmonDirectoryWrapper
             InitializeComponent();
         }
 
-        private void Window_Loaded(object sender, RoutedEventArgs e)
+        private async void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            string tempDir = Path.GetTempPath();
-            string procmonPath = Path.Combine(tempDir, "ProcmonDirectoryWrapper_Procmon.exe");
-
-            try
-            {
-                using (var stream = System.Reflection.Assembly.GetExecutingAssembly().GetManifestResourceStream("ProcmonDirectoryWrapper.Resources.Procmon.exe"))
-                {
-                    if (stream != null)
-                    {
-                        using (var fileStream = new FileStream(procmonPath, FileMode.Create, FileAccess.Write))
-                        {
-                            stream.CopyTo(fileStream);
-                        }
-                    }
-                }
-            }
-            catch (Exception)
-            {
-                // Silently ignore extraction errors, might be in use
-            }
+            // Store Procmon.exe in the same directory as the wrapper
+            string appDir = AppDomain.CurrentDomain.BaseDirectory;
+            string procmonPath = Path.Combine(appDir, "Procmon.exe");
 
             _procmonService = new ProcmonService(procmonPath);
+
+            if (!_procmonService.Exists)
+            {
+                SetEnvBanner(false, "首次运行：正在从微软官方安全下载 Procmon.exe...");
+                BtnStart.IsEnabled = false;
+                
+                try
+                {
+                    // Ensure TLS 1.2 is enabled for modern HTTPS
+                    ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
+                    using (var client = new WebClient())
+                    {
+                        await client.DownloadFileTaskAsync(new Uri("https://live.sysinternals.com/Procmon.exe"), procmonPath);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    SetEnvBanner(false, string.Format("下载 Procmon.exe 失败，请手动下载放到同级目录：{0}", ex.Message));
+                    return;
+                }
+            }
 
             // Environment check
             if (_procmonService.Exists)
             {
-                SetEnvBanner(true, "✔ 已加载内置 Procmon.exe (静默虚拟桌面模式)");
+                SetEnvBanner(true, "✔ 已就绪 (合法调用官方 Procmon.exe，静默虚拟桌面模式)");
+                BtnStart.IsEnabled = true; // explicitly enable because it might have been disabled
             }
             else
             {
-                SetEnvBanner(false, "✖ 未能释放或找到内置的 Procmon.exe");
+                SetEnvBanner(false, "✖ 未能找到 Procmon.exe");
                 BtnStart.IsEnabled = false;
             }
         }
